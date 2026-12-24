@@ -54,7 +54,8 @@
   },
   "dependencies": {
     "@tensorpass/aiconnect": "0.1.27",
-    "@tensorpass/aiconnect-design": "0.1.27"
+    "@tensorpass/aiconnect-design": "0.1.27",
+    "entities": "^9.0.0"
   },
   "peerDependencies": {
     "react": ">=19"

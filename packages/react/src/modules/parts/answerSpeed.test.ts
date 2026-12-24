@@ -22,6 +22,7 @@ function readTime(text: string): number {
 // machine, and the bound leaves room for a busy one.
 test('a line of 16,000 characters of marks that never close is read once', () => {
   const units = [
+    '&', '&amp', '&amp;', '&#00000000;', '&CounterClockwiseContourIntegral',
     '[', '![', '[a](', '![a](', '[a](x', '![a](x', '[a](<', '[a](x((', '[a](x "', '**a', '*a', '**a *b* ', '**a*b',
     '*a **b** ', '*a **b', '**a * ', '*a * ', '**a\\*', '*a\\*', '**a \\* *b\\* ', '<', '<https://a', '<mailto:a',
     '<https://a.com/x> ', '[<https://a.com>', '<br>', '<br ', '**a<br>', '[a<br>', '\x60<br> ', '**a \x60*\x60 ',

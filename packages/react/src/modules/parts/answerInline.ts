@@ -9,6 +9,7 @@
 // item (joinLine). The blocks these runs make up are read in answerMarkdown.ts.
 
 import { leadsToSitePage } from '@tensorpass/aiconnect';
+import { decodeReferences, decodeMarkdownReferences } from './answerReferences.ts';
 
 // A text run marked `isolated` is drawn apart from the text around it, in the direction of its first letter: a path
 // segment of an address in another script. A link marked `address` is labelled with its own address and is drawn
@@ -278,7 +279,7 @@ function linkAt(reading: LineReading, at: number): Mark | null {
     return null;
   }
   const end = close + tail[0].length;
-  const href = tail.groups?.angled ?? tail.groups?.bare ?? '';
+  const href = decodeMarkdownReferences(tail.groups?.angled ?? tail.groups?.bare ?? '');
   const text = reading.text.slice(at + 1, close);
   const run: InlineRun = opensSafely(href)
     ? { kind: 'link', runs: readRuns(text, true), href }
@@ -293,7 +294,11 @@ function imageAt(reading: LineReading, at: number): Mark | null {
   }
   const close = labelEnd(reading, at + 2);
   const tail = tailAt(reading, 'image', close);
-  return tail ? { end: close + tail[0].length, run: { kind: 'text', text: reading.text.slice(at + 2, close) } } : null;
+  if (!tail) {
+    return null;
+  }
+  const text = decodeMarkdownReferences(reading.text.slice(at + 2, close));
+  return { end: close + tail[0].length, run: { kind: 'text', text } };
 }
 
 // Whether a mark may start on the character at `at`.
@@ -470,7 +475,7 @@ function angledAt({ text, inLink }: LineReading, at: number): Mark | null {
     return { end: LINE_BREAK.lastIndex, run: { kind: 'text', text: '\n' } };
   }
   const autolink = inLink ? null : matchAt(AUTOLINK, text, at);
-  const run = autolink ? autolinkRun(autolink[1]) : null;
+  const run = autolink ? autolinkRun(decodeReferences(autolink[1])) : null;
   return autolink && run ? { end: at + autolink[0].length, run } : null;
 }
 
@@ -508,14 +513,14 @@ function readRuns(text: string, inLink: boolean): InlineRun[] {
       continue;
     }
     if (at > cursor) {
-      runs.push({ kind: 'text', text: text.slice(cursor, at) });
+      runs.push({ kind: 'text', text: decodeReferences(text.slice(cursor, at)) });
     }
     runs.push(mark.run);
     cursor = mark.end;
     at = mark.end - 1;
   }
   if (cursor < text.length) {
-    runs.push({ kind: 'text', text: text.slice(cursor) });
+    runs.push({ kind: 'text', text: decodeReferences(text.slice(cursor)) });
   }
   return runs;
 }

@@ -15,6 +15,7 @@ const ANSWERS = [
     '---', '', '1. one', '2. two', '', '- a', '', '- b', '• c', '', '```ts', 'const a = 1;', '', '```', '',
     '| A | B |', '| :- | -: |', '| 1 | 2 |', '| 3', '', '> quoted', '> > deeper', '> - item', '', 'Done.',
   ].join('\n'),
+  'Terms &amp; fees\n\n| Plan | Price |\n|---|---|\n| [Red](/shop?a=1&amp;b=2) | &#36;20&nbsp;/ month |',
   'Intro\n| A | B |\n|---|---|\n| x | y |\n---|\n\n| C |\n|---|\n---\n---|\nend',
   'ספרים:\r\n\r\n1. Piranesi\r\n2. פירנזי\r\n\r\n> | A |\r\n> |---|\r\n> | 1 |\r\nText\r\n===\r\n~~~\r\ncode\r\n~~~~',
   'a\n\n\n\n- b\n\n\n• c\n\n1) d\n   ```\n   e\n   ```\n2) f\n***\n_ _ _\nlast',

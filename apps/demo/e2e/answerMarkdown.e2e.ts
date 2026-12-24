@@ -99,6 +99,16 @@ test('headings, recipe steps, cell breaks, nested emphasis, escapes and autolink
   await expect(links.locator('a').first()).toHaveAttribute('href', 'http://localhost:4615/books/piranesi');
 });
 
+test('a price keeps its nonbreaking space and a shop link keeps both filters', async ({ page }) => {
+  await stubWallet(page, '| Price | Size |\n|---|---|\n| $20&nbsp;/ month | [M](/shop?color=red&amp;size=M) |');
+  await page.goto('/?module=inline');
+  await ask(page, 'What does it cost?');
+
+  const row = page.locator('.aic-answer tbody tr');
+  await expect(row.locator('td').first()).toHaveJSProperty('textContent', '$20\u00a0/ month');
+  await expect(row.getByRole('link', { name: 'M' })).toHaveAttribute('href', '/shop?color=red&size=M');
+});
+
 test('while bold words stream, an italic word shows only once its closing asterisk arrives', async ({ page }) => {
   await stubWallet(page);
   await page.goto('/?module=inline');
